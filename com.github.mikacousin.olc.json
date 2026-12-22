@@ -3,6 +3,9 @@
   "runtime": "org.gnome.Platform",
   "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
   "command": "olc",
   "finish-args": [
     "--share=ipc",
@@ -353,13 +356,24 @@
       "name": "olc",
       "builddir": true,
       "buildsystem": "meson",
+      "config-opts": [
+        "-Dviz=enabled"
+      ],
+      "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "env": {
+          "CARGO_HOME": "/run/build/olc/cargo",
+          "CARGO_NET_OFFLINE": "true"
+        }
+      },
       "sources": [
         {
           "type": "git",
           "url": "https://github.com/mikacousin/olc.git",
-          "tag": "0.12.1.beta",
-          "commit": "8033f23a304bc5ff8e9c5589e3cf6fb9bbd058e2"
-        }
+          "tag": "0.13.0.beta",
+          "commit": "f9457e3bc5b80f35e53ca5bc750c0f4161edfa94"
+        },
+        "cargo-sources.json"
       ]
     }
   ]
